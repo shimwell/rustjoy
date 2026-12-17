@@ -117,6 +117,16 @@ with Cargo:
 cargo install --git https://github.com/nuclidahq/rustjoy rustjoy
 ```
 
+or with pip, which installs the same `rustjoy` command (and `python -m rustjoy`)
+with the Python package:
+
+```bash
+pip install rustjoy
+```
+
+Tools that run NJOY by its deck can run rustjoy instead, for example OpenMC:
+`openmc.data.njoy.make_ace("n-001_H_002.endf", njoy_exec="rustjoy")`.
+
 Then run your NJOY input deck as before. The deck comes from standard input,
 the listing goes to `output`, and the tapes are `tapeNN` files:
 
@@ -125,7 +135,10 @@ rustjoy < input
 ```
 
 `NJOY_THREADS=n` sets the number of threads (default: the number of CPUs;
-`1` turns them off). The output is the same for any value. A deck can use
+`1` turns them off). The output is the same for any value. The banner and
+listing are NJOY2016's; `rustjoy --version` prints the version of rustjoy and
+of the NJOY2016 it ports (also `rustjoy::VERSION`, `NJOY_VERSION` and
+`NJOY_COMMIT` in Rust, and the same names in Python). A deck can use
 any of the 20 ported modules; for a module that is not ported, run it with
 NJOY2016 on the same tapes.
 
